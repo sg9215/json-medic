@@ -1,0 +1,116 @@
+{
+  "schema": "json-medic/report@v1",
+  "engine_version": "1.0.0",
+  "patient": {
+    "path": "llm-truncated.json",
+    "bytes": 254,
+    "sha256_before": "b8630845d37439c9c7bbe35aa52a034b4de31ca702f8c798e733754734eb1c67",
+    "sha256_after": "b8630845d37439c9c7bbe35aa52a034b4de31ca702f8c798e733754734eb1c67",
+    "immutable": true,
+    "encoding": "utf-8",
+    "format": "json"
+  },
+  "verdict": "repaired",
+  "diagnosis": {
+    "defects": [
+      {
+        "code": "J09",
+        "name": "raw control character escaped inside string",
+        "tier": "SAFE",
+        "count": 1
+      },
+      {
+        "code": "J11",
+        "name": "unterminated string closed at end of input",
+        "tier": "SAFE",
+        "count": 1
+      },
+      {
+        "code": "J12",
+        "name": "truncated tail: containers closed, dangling token dropped",
+        "tier": "SAFE",
+        "count": 4
+      }
+    ]
+  },
+  "treatments": [
+    {
+      "code": "J11",
+      "tier": "SAFE",
+      "line": 1,
+      "col": 203,
+      "before": "\"Sure! Let me walk through the analysis step by ste\\n",
+      "after": "(closed)",
+      "reason": "unterminated string closed at end of input",
+      "value_affecting": false
+    },
+    {
+      "code": "J09",
+      "tier": "SAFE",
+      "line": 1,
+      "col": 203,
+      "before": "1 raw control char(s)",
+      "after": "(escaped)",
+      "reason": "control characters escaped; value preserved",
+      "value_affecting": false
+    },
+    {
+      "code": "J12",
+      "tier": "SAFE",
+      "line": 1,
+      "col": 257,
+      "before": "(end of input)",
+      "after": "}",
+      "reason": "truncated object closed at end of input",
+      "value_affecting": false
+    },
+    {
+      "code": "J12",
+      "tier": "SAFE",
+      "line": 1,
+      "col": 257,
+      "before": "(end of input)",
+      "after": "}",
+      "reason": "truncated object closed at end of input",
+      "value_affecting": false
+    },
+    {
+      "code": "J12",
+      "tier": "SAFE",
+      "line": 1,
+      "col": 257,
+      "before": "(end of input)",
+      "after": "]",
+      "reason": "truncated array closed at end of input",
+      "value_affecting": false
+    },
+    {
+      "code": "J12",
+      "tier": "SAFE",
+      "line": 1,
+      "col": 257,
+      "before": "(end of input)",
+      "after": "}",
+      "reason": "truncated object closed at end of input",
+      "value_affecting": false
+    }
+  ],
+  "accounting": {
+    "scalars_discovered": 8,
+    "kept": 8,
+    "normalized": 0,
+    "dropped": 0,
+    "balanced": true,
+    "drops": [],
+    "keys_discovered": 11,
+    "keys_quoted_from_barewords": 0,
+    "keys_dropped_duplicates": 0,
+    "keys_dropped_dangling": 0
+  },
+  "output": {
+    "path": "llm-truncated.repaired.json",
+    "bytes": 369,
+    "sha256": "0aac34007aaa77e7069173344992e408e43bf91816ff9b387b43dce3bf91599a",
+    "validates_strictly": true
+  }
+}
