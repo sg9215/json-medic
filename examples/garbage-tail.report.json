@@ -1,0 +1,54 @@
+{
+  "schema": "json-medic/report@v1",
+  "engine_version": "1.0.0",
+  "patient": {
+    "path": "garbage-tail.json",
+    "bytes": 70,
+    "sha256_before": "74fe3ab06df8690a537906ed7b7001b5bd6b1fb7d836c193f644615b7c7c3d2b",
+    "sha256_after": "74fe3ab06df8690a537906ed7b7001b5bd6b1fb7d836c193f644615b7c7c3d2b",
+    "immutable": true,
+    "encoding": "utf-8",
+    "format": "json"
+  },
+  "verdict": "repaired",
+  "diagnosis": {
+    "defects": [
+      {
+        "code": "J13",
+        "name": "trailing garbage beyond the first top-level value",
+        "tier": "RISKY",
+        "count": 1
+      }
+    ]
+  },
+  "treatments": [
+    {
+      "code": "J13",
+      "tier": "RISKY",
+      "line": 1,
+      "col": 50,
+      "before": "@@ cleanup marker @@\\n",
+      "after": "(removed)",
+      "reason": "trailing garbage cut with consent",
+      "value_affecting": true
+    }
+  ],
+  "accounting": {
+    "scalars_discovered": 3,
+    "kept": 3,
+    "normalized": 0,
+    "dropped": 0,
+    "balanced": true,
+    "drops": [],
+    "keys_discovered": 3,
+    "keys_quoted_from_barewords": 0,
+    "keys_dropped_duplicates": 0,
+    "keys_dropped_dangling": 0
+  },
+  "output": {
+    "path": "garbage-tail.repaired.json",
+    "bytes": 57,
+    "sha256": "759cd93c19a5365642374b88f5b459277b5321484affe568ad1b973c6a9cc53c",
+    "validates_strictly": true
+  }
+}

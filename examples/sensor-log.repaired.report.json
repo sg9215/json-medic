@@ -1,0 +1,74 @@
+{
+  "schema": "json-medic/report@v1",
+  "engine_version": "1.0.0",
+  "patient": {
+    "path": "sensor-log.jsonl",
+    "bytes": 267,
+    "sha256_before": "b05c1469748741d6c7ea9e0bd713ce8948accf2b14a7a3ea302bd60c5c2d157c",
+    "sha256_after": "b05c1469748741d6c7ea9e0bd713ce8948accf2b14a7a3ea302bd60c5c2d157c",
+    "immutable": true,
+    "encoding": "utf-8",
+    "format": "jsonl"
+  },
+  "verdict": "repaired",
+  "diagnosis": {
+    "defects": [
+      {
+        "code": "J05",
+        "name": "non-standard literal (NaN/Infinity) -> null",
+        "tier": "SAFE",
+        "count": 1
+      }
+    ]
+  },
+  "treatments": [
+    {
+      "code": "J05",
+      "tier": "SAFE",
+      "line": 4,
+      "col": 0,
+      "before": "NaN",
+      "after": "null",
+      "reason": "non-standard literal normalized to null",
+      "value_affecting": true
+    }
+  ],
+  "accounting": {
+    "scalars_discovered": 2,
+    "kept": 1,
+    "normalized": 1,
+    "dropped": 0,
+    "balanced": true,
+    "drops": [],
+    "keys_discovered": 2,
+    "keys_quoted_from_barewords": 0,
+    "keys_dropped_duplicates": 0,
+    "keys_dropped_dangling": 0
+  },
+  "output": {
+    "path": "sensor-log.repaired.jsonl",
+    "bytes": 216,
+    "sha256": "6e1d76a56107fc3e1a4869f4317874b4f8417070537104304c4cff60bce98d3c",
+    "validates_strictly": true
+  },
+  "quarantine": {
+    "path": "sensor-log.repaired.quarantine.jsonl",
+    "kept": 3,
+    "repaired": 1,
+    "lines": [
+      {
+        "line": 3,
+        "codes": [
+          "J18"
+        ],
+        "preview": "{\\\"ts\\\": \\\"2026-12-01T10:02:00Z\\\", \\\"temp\\\": 21.9, \\\"ok\\\":}"
+      }
+    ]
+  },
+  "lines": {
+    "blank_dropped": 0,
+    "kept": 3,
+    "repaired": 1,
+    "quarantined": 1
+  }
+}
