@@ -1,0 +1,202 @@
+{
+  "schema": "json-medic/report@v1",
+  "engine_version": "1.0.0",
+  "patient": {
+    "path": "python-dict.json",
+    "bytes": 191,
+    "sha256_before": "7409a2db96e6dd0138e1d541520db3c37ac3f23ae1f84246cf9bbfe012dbd8e0",
+    "sha256_after": "7409a2db96e6dd0138e1d541520db3c37ac3f23ae1f84246cf9bbfe012dbd8e0",
+    "immutable": true,
+    "encoding": "utf-8",
+    "format": "json"
+  },
+  "verdict": "repaired",
+  "diagnosis": {
+    "defects": [
+      {
+        "code": "J03",
+        "name": "non-standard string delimiter (single/smart quote)",
+        "tier": "SAFE",
+        "count": 11
+      },
+      {
+        "code": "J04",
+        "name": "comment block removed",
+        "tier": "SAFE",
+        "count": 1
+      },
+      {
+        "code": "J05",
+        "name": "non-standard literal (NaN/Infinity) -> null",
+        "tier": "SAFE",
+        "count": 1
+      },
+      {
+        "code": "J14",
+        "name": "unquoted bareword value quoted as string",
+        "tier": "SAFE",
+        "count": 1
+      }
+    ]
+  },
+  "treatments": [
+    {
+      "code": "J04",
+      "tier": "SAFE",
+      "line": 1,
+      "col": 1,
+      "before": "# experiment config, do not edit by hand",
+      "after": "(removed)",
+      "reason": "hash comment removed",
+      "value_affecting": false
+    },
+    {
+      "code": "J03",
+      "tier": "SAFE",
+      "line": 2,
+      "col": 2,
+      "before": "'name'",
+      "after": "\"name\"",
+      "reason": "non-standard delimiter replaced with double quote",
+      "value_affecting": false
+    },
+    {
+      "code": "J03",
+      "tier": "SAFE",
+      "line": 2,
+      "col": 10,
+      "before": "'resnet-baseline'",
+      "after": "\"resnet-baseline\"",
+      "reason": "non-standard delimiter replaced with double quote",
+      "value_affecting": false
+    },
+    {
+      "code": "J03",
+      "tier": "SAFE",
+      "line": 2,
+      "col": 29,
+      "before": "'epochs'",
+      "after": "\"epochs\"",
+      "reason": "non-standard delimiter replaced with double quote",
+      "value_affecting": false
+    },
+    {
+      "code": "J03",
+      "tier": "SAFE",
+      "line": 2,
+      "col": 43,
+      "before": "'lr'",
+      "after": "\"lr\"",
+      "reason": "non-standard delimiter replaced with double quote",
+      "value_affecting": false
+    },
+    {
+      "code": "J03",
+      "tier": "SAFE",
+      "line": 3,
+      "col": 2,
+      "before": "'augment'",
+      "after": "\"augment\"",
+      "reason": "non-standard delimiter replaced with double quote",
+      "value_affecting": false
+    },
+    {
+      "code": "J03",
+      "tier": "SAFE",
+      "line": 3,
+      "col": 19,
+      "before": "'tags'",
+      "after": "\"tags\"",
+      "reason": "non-standard delimiter replaced with double quote",
+      "value_affecting": false
+    },
+    {
+      "code": "J03",
+      "tier": "SAFE",
+      "line": 3,
+      "col": 28,
+      "before": "'vision'",
+      "after": "\"vision\"",
+      "reason": "non-standard delimiter replaced with double quote",
+      "value_affecting": false
+    },
+    {
+      "code": "J03",
+      "tier": "SAFE",
+      "line": 3,
+      "col": 38,
+      "before": "'baseline'",
+      "after": "\"baseline\"",
+      "reason": "non-standard delimiter replaced with double quote",
+      "value_affecting": false
+    },
+    {
+      "code": "J03",
+      "tier": "SAFE",
+      "line": 4,
+      "col": 2,
+      "before": "'metrics'",
+      "after": "\"metrics\"",
+      "reason": "non-standard delimiter replaced with double quote",
+      "value_affecting": false
+    },
+    {
+      "code": "J03",
+      "tier": "SAFE",
+      "line": 4,
+      "col": 14,
+      "before": "'loss'",
+      "after": "\"loss\"",
+      "reason": "non-standard delimiter replaced with double quote",
+      "value_affecting": false
+    },
+    {
+      "code": "J03",
+      "tier": "SAFE",
+      "line": 4,
+      "col": 28,
+      "before": "'val_loss'",
+      "after": "\"val_loss\"",
+      "reason": "non-standard delimiter replaced with double quote",
+      "value_affecting": false
+    },
+    {
+      "code": "J14",
+      "tier": "SAFE",
+      "line": 3,
+      "col": 17,
+      "before": "True",
+      "after": "\"True\"",
+      "reason": "bareword value quoted as string",
+      "value_affecting": false
+    },
+    {
+      "code": "J05",
+      "tier": "SAFE",
+      "line": 4,
+      "col": 43,
+      "before": "NaN",
+      "after": "null",
+      "reason": "non-standard literal normalized to null",
+      "value_affecting": true
+    }
+  ],
+  "accounting": {
+    "scalars_discovered": 8,
+    "kept": 7,
+    "normalized": 1,
+    "dropped": 0,
+    "balanced": true,
+    "drops": [],
+    "keys_discovered": 8,
+    "keys_quoted_from_barewords": 0,
+    "keys_dropped_duplicates": 0,
+    "keys_dropped_dangling": 0
+  },
+  "output": {
+    "path": "python-dict.repaired.json",
+    "bytes": 189,
+    "sha256": "a1905436a4803c016964a0a1108a3d8b74dff64925eb3d4c2465b85cefe01367",
+    "validates_strictly": true
+  }
+}
