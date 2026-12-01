@@ -1,0 +1,4 @@
+# experiment config, do not edit by hand
+{'name': 'resnet-baseline', 'epochs': 50, 'lr': 0.001,
+ 'augment': True, 'tags': ['vision', 'baseline'],
+ 'metrics': {'loss': 0.42, 'val_loss': NaN}}
